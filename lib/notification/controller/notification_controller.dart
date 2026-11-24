@@ -100,20 +100,6 @@ class NotificationController {
       onFcmSilentDataHandle: NotificationController.mySilentDataHandle,
       onFcmTokenHandle: NotificationController.myFcmTokenHandle,
       onNativeTokenHandle: NotificationController.myNativeTokenHandle,
-      licenseKeys:
-          // On this example app, the app ID / Bundle Id are different
-          // for each platform, so i used the main Bundle ID + 1 variation
-          [
-        // me.carda.awesomeNotificationsFcmExample
-        'B3J3yxQbzzyz0KmkQR6rDlWB5N68sTWTEMV7k9HcPBroUh4RZ/Og2Fv6Wc/lE'
-            '2YaKuVY4FUERlDaSN4WJ0lMiiVoYIRtrwJBX6/fpPCbGNkSGuhrx0Rekk'
-            '+yUTQU3C3WCVf2D534rNF3OnYKUjshNgQN8do0KAihTK7n83eUD60=',
-
-        // me.carda.awesome_notifications_fcm_example
-        'UzRlt+SJ7XyVgmD1WV+7dDMaRitmKCKOivKaVsNkfAQfQfechRveuKblFnCp4'
-            'zifTPgRUGdFmJDiw1R/rfEtTIlZCBgK3Wa8MzUV4dypZZc5wQIIVsiqi0Zhaq'
-            'YtTevjLl3/wKvK8fWaEmUxdOJfFihY8FnlrSA48FW94XWIcFY=',
-      ],
       debug: debug,
     );
   }

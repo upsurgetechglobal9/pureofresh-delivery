@@ -28,8 +28,8 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
   int _remainingSeconds = 30;
   late Timer _timer;
   final formKey = GlobalKey<FormState>();
-  StreamController<ErrorAnimationType>? errorController;
-  TextEditingController pincodeController = TextEditingController();
+  // StreamController<ErrorAnimationType>? errorController;
+  PinInputController pincodeController = PinInputController();
   String currentText = "";
   bool hasError = false;
 
@@ -176,41 +176,25 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                 child: Padding(
                   padding:
                       const EdgeInsets.symmetric(vertical: 8.0, horizontal: 30),
-                  child: PinCodeTextField(
-                    autoDisposeControllers: false,
-                    appContext: context,
-                    pastedTextStyle: GoogleFonts.poppins(
-                      color: Colors.grey,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  child: MaterialPinField(
                     length: 4,
-
+                    errorText: "Please enter valid OTP",
                     blinkWhenObscuring: true,
-                    animationType: AnimationType.fade,
-                    validator: (v) {
-                      if (v!.length <= 3) {
-                        return "Please enter valid OTP";
-                      } else {
-                        return null;
-                      }
-                    },
-                    pinTheme: PinTheme(
+                    theme: MaterialPinTheme(
                       borderWidth: 1,
-                      selectedFillColor: Colors.black12,
-                      inactiveFillColor: Colors.grey[100],
-                      activeFillColor: Colors.white,
-                      activeColor: Colors.grey[400],
-                      inactiveColor: Colors.grey[300],
-                      shape: PinCodeFieldShape.box,
+                      fillColor: Colors.grey[100],
+                      filledFillColor: Colors.white,
+                      filledBorderColor: Colors.grey[400],
+                      borderColor: Colors.grey[300],
+                      shape: MaterialPinShape.outlined,
                       borderRadius: BorderRadius.circular(5),
-                      fieldHeight: 50,
-                      fieldWidth: 45,
+                      cellSize: Size(50, 45),
+                      entryAnimation: MaterialPinAnimation.fade,
+                        cursorColor: Colors.black,
+                      animationDuration: const Duration(milliseconds: 300),
+
                     ),
-                    cursorColor: Colors.black,
-                    animationDuration: const Duration(milliseconds: 300),
-                    enableActiveFill: true,
-                    errorAnimationController: errorController,
-                    controller: pincodeController,
+                    pinController: pincodeController,
                     keyboardType: TextInputType.number,
                     inputFormatters: [
                       FilteringTextInputFormatter.digitsOnly,
@@ -228,11 +212,6 @@ class _OtpVerifyScreenState extends State<OtpVerifyScreen> {
                           currentText = value;
                         });
                       }
-                    },
-                    beforeTextPaste: (text) {
-                      //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
-                      //but you can show anything you want here, like your pop up saying wrong paste format or etc
-                      return true;
                     },
                   ),
                 ),

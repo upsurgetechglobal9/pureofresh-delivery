@@ -53,6 +53,9 @@ class NotificationPermissions {
       case AuthorizationStatus.notDetermined:
         debugPrint('User granted permission: Not Determined');
         break;
+      case AuthorizationStatus.deniedPermanently:
+        // TODO: Handle this case.
+        throw UnimplementedError();
     }
   }
 }

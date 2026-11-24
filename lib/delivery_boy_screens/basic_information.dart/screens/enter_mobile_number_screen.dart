@@ -39,7 +39,7 @@ class EnterMobileNumberScreen extends StatefulWidget {
 }
 
 class _EnterMobileNumberScreenState extends State<EnterMobileNumberScreen> {
-  StreamController<ErrorAnimationType>? errorController;
+  // StreamController<ErrorAnimationType>? errorController;
   final formKey = GlobalKey<FormState>();
   TextEditingController pincodeController = TextEditingController();
   final basicInfoKey = GlobalKey<FormState>();

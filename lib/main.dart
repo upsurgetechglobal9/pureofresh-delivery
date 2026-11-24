@@ -7,11 +7,11 @@ import 'package:chuck_interceptor/chuck_interceptor.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:deep_route/deep_material_app.dart';
 // ignore: depend_on_referenced_packages
-import 'package:firebase_crashlytics/firebase_crashlytics.dart' as crash;
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -174,7 +174,6 @@ Future<void> main() async {
     chuck = Chuck(
       showInspectorOnShake: true,
       navigatorKey: MyApp.navigatorKey,
-      showNotification: true,
     );
   }
   HttpOverrides.global = MyHttpOverrides();
@@ -494,6 +493,14 @@ class _MyAppState extends State<MyApp> {
             title: 'PureOFresh Rider',
             navigatorKey: MyApp.navigatorKey,
             onGenerateRoute: onGenerateRoute,
+            localizationsDelegates: const [
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: const [
+              Locale('en', ''),
+            ],
             theme: ThemeData(
               useMaterial3: false,
               primarySwatch: ThemeColor.primarySwatchThemeColor(0xff000000),

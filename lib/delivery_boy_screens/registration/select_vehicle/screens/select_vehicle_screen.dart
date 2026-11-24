@@ -497,10 +497,11 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                           child: Center(
                               child: bikeImage == null
                                   ? DottedBorder(
-                                      color: Colors.grey,
-                                      borderType: BorderType.RRect,
-                                      radius: const Radius.circular(12),
-                                      padding: const EdgeInsets.all(6),
+                                      options: const RoundedRectDottedBorderOptions(
+                                        color: Colors.grey,
+                                        radius: Radius.circular(12),
+                                        padding: EdgeInsets.all(6),
+                                      ),
                                       child: ClipRRect(
                                         borderRadius: const BorderRadius.all(
                                             Radius.circular(12)),
@@ -549,10 +550,11 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                           child: Center(
                               child: bikeImage2 == null
                                   ? DottedBorder(
-                                      color: Colors.grey,
-                                      borderType: BorderType.RRect,
-                                      radius: const Radius.circular(12),
-                                      padding: const EdgeInsets.all(6),
+                                      options: const RoundedRectDottedBorderOptions(
+                                        color: Colors.grey,
+                                        radius: Radius.circular(12),
+                                        padding: EdgeInsets.all(6),
+                                      ),
                                       child: ClipRRect(
                                         borderRadius: const BorderRadius.all(
                                             Radius.circular(12)),
@@ -607,10 +609,11 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                           child: Center(
                               child: rc1 == null
                                   ? DottedBorder(
-                                      color: Colors.grey,
-                                      borderType: BorderType.RRect,
-                                      radius: const Radius.circular(12),
-                                      padding: const EdgeInsets.all(6),
+                                      options: const RoundedRectDottedBorderOptions(
+                                        color: Colors.grey,
+                                        radius: Radius.circular(12),
+                                        padding: EdgeInsets.all(6),
+                                      ),
                                       child: ClipRRect(
                                         borderRadius: const BorderRadius.all(
                                             Radius.circular(12)),
@@ -658,10 +661,11 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                           child: Center(
                               child: rc2 == null
                                   ? DottedBorder(
-                                      color: Colors.grey,
-                                      borderType: BorderType.RRect,
-                                      radius: const Radius.circular(12),
-                                      padding: const EdgeInsets.all(6),
+                                      options: const RoundedRectDottedBorderOptions(
+                                        color: Colors.grey,
+                                        radius: Radius.circular(12),
+                                        padding: EdgeInsets.all(6),
+                                      ),
                                       child: ClipRRect(
                                         borderRadius: const BorderRadius.all(
                                             Radius.circular(12)),
@@ -718,10 +722,11 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                             child: Center(
                                 child: licenseImage == null
                                     ? DottedBorder(
-                                        color: Colors.grey,
-                                        borderType: BorderType.RRect,
-                                        radius: const Radius.circular(12),
-                                        padding: const EdgeInsets.all(6),
+                                        options: const RoundedRectDottedBorderOptions(
+                                          color: Colors.grey,
+                                          radius: Radius.circular(12),
+                                          padding: EdgeInsets.all(6),
+                                        ),
                                         child: ClipRRect(
                                           borderRadius: const BorderRadius.all(
                                               Radius.circular(12)),
@@ -768,10 +773,11 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                             child: Center(
                                 child: licenseImageTwo == null
                                     ? DottedBorder(
-                                        color: Colors.grey,
-                                        borderType: BorderType.RRect,
-                                        radius: const Radius.circular(12),
-                                        padding: const EdgeInsets.all(6),
+                                        options: const RoundedRectDottedBorderOptions(
+                                          color: Colors.grey,
+                                          radius: Radius.circular(12),
+                                          padding: EdgeInsets.all(6),
+                                        ),
                                         child: ClipRRect(
                                           borderRadius: const BorderRadius.all(
                                               Radius.circular(12)),

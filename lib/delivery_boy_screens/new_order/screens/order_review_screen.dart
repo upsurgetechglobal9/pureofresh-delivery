@@ -46,7 +46,6 @@ class _OredreReviewScrrenState extends State<OredreReviewScrren> {
   TextEditingController otpCodeController = TextEditingController();
   TextEditingController cashController = TextEditingController();
   TextEditingController reEnterCashController = TextEditingController();
-  StreamController<ErrorAnimationType>? errortypeotpController;
   double duration = 0;
 
   var currentText;

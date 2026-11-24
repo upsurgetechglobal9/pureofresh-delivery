@@ -217,11 +217,12 @@ class _CodCashIssueScreenState extends State<CodCashIssueScreen> {
                       child: Center(
                           child: attachOne == null
                               ? DottedBorder(
-                                  dashPattern: const [7, 3],
-                                  color: Colors.grey,
-                                  borderType: BorderType.RRect,
-                                  radius: const Radius.circular(12),
-                                  padding: const EdgeInsets.all(6),
+                                  options: RoundedRectDottedBorderOptions(
+                                    dashPattern: const [7, 3],
+                                    color: Colors.grey,
+                                    radius: const Radius.circular(12),
+                                    padding: const EdgeInsets.all(6),
+                                  ),
                                   child: ClipRRect(
                                     borderRadius: const BorderRadius.all(
                                         Radius.circular(12)),

@@ -51,8 +51,8 @@ class _NearToPickUpState extends State<NearToPickUp> {
   final alternateKey = GlobalKey<FormState>();
   bool _isNavigating = false;
   TextEditingController otpCodeController = TextEditingController();
-  TextEditingController otpController = TextEditingController();
-  StreamController<ErrorAnimationType>? errorotpController;
+  PinInputController otpController = PinInputController();
+  StreamController? errorotpController;
 
   String currentText = '';
 
@@ -1481,10 +1481,8 @@ class _NearToPickUpState extends State<NearToPickUp> {
                                                                   .location
                                                                   .isGranted) {
                                                                 await MapLauncher
-                                                                    .showMarker(
-                                                                  mapType: MapType
-                                                                      .google,
-                                                                  coords: Coords(
+                                                                    .marker(
+                                                                  LocationCoords(
                                                                       double.parse(state
                                                                           .newOrderDetailsModel
                                                                           .data
@@ -1492,14 +1490,12 @@ class _NearToPickUpState extends State<NearToPickUp> {
                                                                       double.parse(state
                                                                           .newOrderDetailsModel
                                                                           .data
-                                                                          .deliveryLng)),
-                                                                  title: state
-                                                                      .newOrderDetailsModel
-                                                                      .data
-                                                                      .customerAddress,
-                                                                  description:
-                                                                      "Delivery Point",
-                                                                );
+                                                                          .deliveryLng),
+                                                                      title: state
+                                                                          .newOrderDetailsModel
+                                                                          .data
+                                                                          .customerAddress),
+                                                                ).show(map: MapApp.google);
                                                               } else {
                                                                 await Permission
                                                                     .location
@@ -4413,10 +4409,8 @@ class _NearToPickUpState extends State<NearToPickUp> {
                                                             .location
                                                             .isGranted) {
                                                           await MapLauncher
-                                                              .showMarker(
-                                                            mapType:
-                                                                MapType.google,
-                                                            coords: Coords(
+                                                              .marker(
+                                                            LocationCoords(
                                                                 double.parse(state
                                                                     .newOrderDetailsModel
                                                                     .data
@@ -4424,15 +4418,13 @@ class _NearToPickUpState extends State<NearToPickUp> {
                                                                 double.parse(state
                                                                     .newOrderDetailsModel
                                                                     .data
-                                                                    .restaurantLng)),
-                                                            title: state
-                                                                .newOrderDetailsModel
-                                                                .data
-                                                                .restaurantDetails
-                                                                .address,
-                                                            description:
-                                                                "Pick Up Point",
-                                                          );
+                                                                    .restaurantLng),
+                                                                title: state
+                                                                    .newOrderDetailsModel
+                                                                    .data
+                                                                    .restaurantDetails
+                                                                    .address),
+                                                          ).show(map: MapApp.google);
                                                         } else {
                                                           await Permission
                                                               .location
@@ -5483,72 +5475,35 @@ class _NearToPickUpState extends State<NearToPickUp> {
                                   child: Padding(
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 8.0, horizontal: 30),
-                                      child: PinCodeTextField(
-                                        autoDisposeControllers: false,
-                                        appContext: context,
-                                        pastedTextStyle: GoogleFonts.poppins(
-                                          color: Colors.grey,
-                                          fontWeight: FontWeight.bold,
-                                        ),
+                                      child: MaterialPinField(
                                         length: 4,
-                                        // obscureText: true,
-                                        // obscuringCharacter: '*',
-                                        // obscuringWidget: const FlutterLogo(
-                                        //   size: 24,
-                                        // ),
-                                        blinkWhenObscuring: true,
-                                        animationType: AnimationType.fade,
-                                        // validator: (v) {
-                                        //   if (v!.length <= 3) {
-                                        //     return "Please enter valid OTP";
-                                        //   } else {
-                                        //     return null;
-                                        //   }
-                                        // },
-                                        pinTheme: PinTheme(
+                                        theme: MaterialPinTheme(
                                           borderWidth: 1,
-                                          selectedFillColor: Colors.black12,
-                                          selectedColor: Colors.black,
-                                          inactiveFillColor: Colors.grey[100],
-                                          activeFillColor: Colors.white,
-                                          activeColor: Colors.black,
-                                          inactiveColor: Colors.grey[300],
-                                          shape: PinCodeFieldShape.underline,
+                                          fillColor: Colors.black12,
+                                          focusedFillColor: Colors.white,
+                                          filledFillColor: Colors.grey[100],
+                                          borderColor: Colors.grey[300],
+                                          focusedBorderColor: Colors.black,
+                                          shape: MaterialPinShape.underlined,
                                           borderRadius:
                                               BorderRadius.circular(5),
-                                          fieldHeight: 50,
-                                          fieldWidth: 45,
+                                          cellSize: const Size(45, 50),
                                         ),
-                                        cursorColor: Colors.black,
-                                        animationDuration:
-                                            const Duration(milliseconds: 300),
-                                        enableActiveFill: true,
-                                        errorAnimationController:
-                                            errorotpController,
-                                        controller: otpController,
+                                        blinkWhenObscuring: true,
+                                        pinController: otpController,
                                         keyboardType: TextInputType.number,
                                         inputFormatters: [
                                           FilteringTextInputFormatter
                                               .digitsOnly,
                                         ],
-
                                         onCompleted: (v) {
                                           debugPrint("Completed $v");
                                         },
-                                        // onTap: () {
-                                        //   print("Pressed");
-                                        // },
                                         onChanged: (value) {
                                           debugPrint(value);
                                           setState(() {
                                             currentText = value;
                                           });
-                                        },
-                                        beforeTextPaste: (text) {
-                                          debugPrint("Allowing to paste $text");
-                                          //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
-                                          //but you can show anything you want here, like your pop up saying wrong paste format or etc
-                                          return true;
                                         },
                                       )),
                                 ),

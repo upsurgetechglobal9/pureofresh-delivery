@@ -24,9 +24,9 @@ class RegisterOtpBottomSheet extends StatefulWidget {
 }
 
 class _RegisterOtpBottomSheetState extends State<RegisterOtpBottomSheet> {
-  StreamController<ErrorAnimationType>? errorController;
+  StreamController? errorController;
   final formKey = GlobalKey<FormState>();
-  TextEditingController pincodeController = TextEditingController();
+  PinInputController pincodeController = PinInputController();
   String currentText = "";
   bool hasError = false;
   String seconds = "60";
@@ -179,66 +179,34 @@ class _RegisterOtpBottomSheetState extends State<RegisterOtpBottomSheet> {
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
                             vertical: 8.0, horizontal: 30),
-                        child: PinCodeTextField(
-                          autoDisposeControllers: false,
-                          appContext: context,
-                          pastedTextStyle: GoogleFonts.poppins(
-                            color: Colors.grey,
-                            fontWeight: FontWeight.bold,
-                          ),
+                        child: MaterialPinField(
                           length: 4,
-                          // obscureText: true,
-                          // obscuringCharacter: '*',
-                          // obscuringWidget: const FlutterLogo(
-                          //   size: 24,
-                          // ),
-                          blinkWhenObscuring: true,
-                          animationType: AnimationType.fade,
-                          // validator: (v) {
-                          //   if (v!.length <= 3) {
-                          //     return "Please enter valid OTP";
-                          //   } else {
-                          //     return null;
-                          //   }
-                          // },
-                          pinTheme: PinTheme(
+                          theme: MaterialPinTheme(
                             borderWidth: 1,
-                            selectedFillColor: Colors.black12,
-                            inactiveFillColor: Colors.grey[100],
-                            activeFillColor: Colors.white,
-                            activeColor: Colors.grey[400],
-                            inactiveColor: Colors.grey[300],
-                            shape: PinCodeFieldShape.box,
+                            fillColor: Colors.black12,
+                            focusedFillColor: Colors.white,
+                            filledFillColor: Colors.grey[100],
+                            borderColor: Colors.grey[300],
+                            focusedBorderColor: Colors.grey[400],
+                            shape: MaterialPinShape.outlined,
                             borderRadius: BorderRadius.circular(5),
-                            fieldHeight: 50,
-                            fieldWidth: 45,
+                            cellSize: const Size(45, 50),
                           ),
-                          cursorColor: Colors.black,
-                          animationDuration: const Duration(milliseconds: 300),
-                          enableActiveFill: true,
-                          errorAnimationController: errorController,
-                          controller: pincodeController,
+                          blinkWhenObscuring: true,
+                          pinController: pincodeController,
                           keyboardType: TextInputType.number,
                           inputFormatters: [
                             FilteringTextInputFormatter.digitsOnly,
                           ],
-
                           onCompleted: (v) {
                             debugPrint("Completed ");
                           },
-                          // onTap: () {
-                          // },
                           onChanged: (value) {
-                            if(mounted){
+                            if (mounted) {
                               setState(() {
                                 currentText = value;
                               });
                             }
-                          },
-                          beforeTextPaste: (text) {
-                            //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
-                            //but you can show anything you want here, like your pop up saying wrong paste format or etc
-                            return true;
                           },
                         ),
                       ),
